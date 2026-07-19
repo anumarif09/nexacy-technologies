@@ -210,7 +210,7 @@ const handleSubmit = async (e) => {
   name="company"
   value={formData.company}
   onChange={handleChange}
-  placeholder="Your Company"    placeholder="Your Company"
+  placeholder="Your Company"   
     className="w-full rounded-2xl border border-white/10 bg-[#111] px-5 py-4 text-white outline-none transition focus:border-cyan-400"
   />
 </div>
