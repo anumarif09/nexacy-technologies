@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  @apply bg-base text-ink font-body antialiased;
+  font-feature-settings: 'ss01' on, 'cv01' on;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.18);
+  color: #0b0f19;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #fafbfc;
+}
+::-webkit-scrollbar-thumb {
+  background: #d6dbe3;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b7bfcb;
+}
+
+:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Schematic background system (signature element) ---------- */
+.schematic-bg {
+  position: relative;
+  background-color: #fafbfc;
+  background-image: linear-gradient(rgba(11, 15, 25, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 15, 25, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center top;
+}
+
+.schematic-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.12), transparent 55%);
+  pointer-events: none;
+}
+
+.schematic-fade-mask {
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+
+/* ---------- Glass panels ---------- */
+.glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.glass-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.45));
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(228, 231, 236, 0.8);
+}
+
+.text-gradient-accent {
+  background: linear-gradient(120deg, #1d4ed8, #3b82f6 45%, #60a5fa 75%, #3b82f6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.eyebrow {
+  @apply font-mono text-xs tracking-[0.22em] uppercase text-accent-dim;
+}
+
+.section-pad {
+  @apply py-24 sm:py-28 lg:py-32 px-6 sm:px-10 lg:px-16;
+}
+
+.container-nexacy {
+  @apply max-w-7xl mx-auto;
+}
+
+/* Signal ping used on hero CTA + node markers */
+.signal-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1.5px solid #3b82f6;
+  animation: pulseSignal 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+/* Marquee for logos/tech strip */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Shimmer skeleton for the loader */
+.shimmer {
+  background: linear-gradient(90deg, #eef1f5 25%, #f8fafc 37%, #eef1f5 63%);
+  background-size: 400% 100%;
+  animation: shimmer 2.5s linear infinite;
+}
